@@ -4,9 +4,10 @@ const NAV_MENU = [
   {
     label: "Web",
     items: [
-      { href: "web/html.html",   label: "HTML"   },
-      { href: "web/css.html",    label: "CSS"    },
-      { href: "web/github.html", label: "GitHub" },
+      { href: "web/html.html",              label: "HTML"            },
+      { href: "web/css.html",               label: "CSS"             },
+      { href: "web/github.html",            label: "GitHub"          },
+      { href: "web/responzivni-web.html",   label: "Responzivní web" },
     ]
   },
   // { label: "Programov\u00e1n\u00ed", items: [] }, // pr\u00e1zdn\u00e1 slo\u017eka

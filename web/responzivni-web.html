@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responzivní web — úprava stránek pro mobil | IT Návody</title>
+  <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script>if(localStorage.getItem('dark')==='true')document.documentElement.setAttribute('data-dark','true');</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <nav class="breadcrumb">
+      <a class="bc-link" href="../index.html" style="text-decoration:none">IT Návody</a>
+      <span class="bc-sep">/</span>
+      <span style="color:oklch(48% 0.22 228)">Web</span>
+      <span class="bc-sep">/</span>
+      <span class="bc-cur">Responzivní web</span>
+    </nav>
+    <div class="header-spacer"></div>
+    <button class="icon-btn no-print" onclick="window.print()">🖨 Tisknout</button>
+    <button class="icon-btn no-print" id="dark-btn" onclick="toggleDark()">☾ Tmavý</button>
+  </div>
+</header>
+
+<div class="doc-wrap">
+
+<header class="doc-header">
+  <span class="badge" style="color:oklch(48% 0.22 228);background:oklch(94% 0.06 228);border:1px solid oklch(48% 0.22 228 / 30%)">HTML / CSS</span>
+  <h1>Responzivní web — aby fungoval i na mobilu</h1>
+  <p class="subtitle">Jak upravit existující GitHub Pages web tak, aby vypadal dobře na každé obrazovce</p>
+</header>
+
+<!-- ====================================================
+     Co je responzivní web
+     ==================================================== -->
+<section class="section">
+  <h2>Co znamená „responzivní web"?</h2>
+
+  <p>Responzivní web se <strong>přizpůsobuje velikosti obrazovky</strong> — vypadá dobře na počítači, tabletu i mobilu. Není to kouzlo, jsou to jen tři věci v CSS:</p>
+
+  <ol class="steps">
+    <li>Správně nastavený <strong>viewport</strong> (říká prohlížeči, jak má stránku zobrazit)</li>
+    <li><strong>Pružné prvky</strong> — obrázky a boxy se roztáhnou nebo zmenší</li>
+    <li><strong>Media queries</strong> — CSS pravidla, která platí jen pro určitou šířku obrazovky</li>
+  </ol>
+
+  <div class="tip">
+    Zkus si to hned: otevři svůj web na mobilu nebo zmenši okno prohlížeče na počítači. Vidíš problém? To budeme řešit.
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ====================================================
+     Krok 1 — Viewport
+     ==================================================== -->
+<section class="section">
+  <h2>Krok 1 — Viewport (základ všeho)</h2>
+
+  <p>Tato řádka v <code>&lt;head&gt;</code> říká prohlížeči na mobilu: <em>„nezmenšuj stránku, zobraz ji v plné šířce"</em>.</p>
+
+  <div class="step-row"><span class="step-num">1</span><p>Otevři svůj <code>index.html</code> na GitHubu a klikni na tužku (Edit).</p></div>
+  <div class="step-row"><span class="step-num">2</span><p>Zkontroluj, že v <code>&lt;head&gt;</code> máš tento meta tag:</p></div>
+
+<pre><span class="hl-tag">&lt;meta</span> <span class="hl-attr">name</span>=<span class="hl-val">"viewport"</span> <span class="hl-attr">content</span>=<span class="hl-val">"width=device-width, initial-scale=1.0"</span><span class="hl-tag">&gt;</span></pre>
+
+  <div class="step-row"><span class="step-num">3</span><p>Pokud tam není, přidej ho hned za <code>&lt;meta charset="UTF-8"&gt;</code>.</p></div>
+
+  <div class="warning">
+    Bez tohoto meta tagu mobilní prohlížeč stránku zmenší tak, aby se vešla — a text bude nečitelně malý.
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ====================================================
+     Krok 2 — Pružné obrázky a šířka
+     ==================================================== -->
+<section class="section">
+  <h2>Krok 2 — Pružné obrázky a šířka stránky</h2>
+
+  <p>Přidej do <code>style.css</code> tato dvě pravidla — řeší nejčastější problémy jednoduše:</p>
+
+<pre><span class="hl-cmt">/* Obrázky se nikdy nerozrostou přes okraj */</span>
+<span class="hl-sel">img</span> {
+  <span class="hl-prop">max-width</span>: <span class="hl-val">100%</span>;
+  <span class="hl-prop">height</span>: <span class="hl-val">auto</span>;
+}
+
+<span class="hl-cmt">/* Obsah stránky: maximální šířka + automatické okraje */</span>
+<span class="hl-sel">body</span> {
+  <span class="hl-prop">max-width</span>: <span class="hl-val">800px</span>;
+  <span class="hl-prop">margin</span>: <span class="hl-val">0 auto</span>;
+  <span class="hl-prop">padding</span>: <span class="hl-val">0 1rem</span>;
+}</pre>
+
+  <div class="tip">
+    <code>max-width: 100%</code> znamená: „obrázek může být nejvýše tak široký jako jeho rodič". Na mobilu se zmenší, na počítači zůstane normální.
+  </div>
+
+  <h3>Co dělá <code>padding: 0 1rem</code>?</h3>
+  <p>Přidává mezeru po stranách obsahu — text se nebude lepit na kraj obrazovky mobilu.</p>
+
+<pre><span class="hl-cmt">/* padding: nahoře/dole  vlevo/vpravo */</span>
+<span class="hl-prop">padding</span>: <span class="hl-val">0 1rem</span>;   <span class="hl-cmt">/* = 0px nahoře, 16px po stranách */</span></pre>
+</section>
+
+<hr class="section-divider">
+
+<!-- ====================================================
+     Krok 3 — Media queries
+     ==================================================== -->
+<section class="section">
+  <h2>Krok 3 — Media queries: různý styl pro různou šířku</h2>
+
+  <p>Media query je blok CSS, který se použije <strong>jen když platí podmínka</strong>. Nejčastěji: „šířka obrazovky je menší než X pixelů".</p>
+
+<pre><span class="hl-cmt">/* Toto platí vždy */</span>
+<span class="hl-sel">nav</span> {
+  <span class="hl-prop">font-size</span>: <span class="hl-val">16px</span>;
+}
+
+<span class="hl-cmt">/* Toto platí jen na obrazovkách do 600px šířky (mobil) */</span>
+<span class="hl-sel">@media (max-width: 600px)</span> {
+  <span class="hl-sel">nav</span> {
+    <span class="hl-prop">font-size</span>: <span class="hl-val">14px</span>;
+  }
+}</pre>
+
+  <div class="tip">
+    600 px je přibližná šířka mobilu na výšku. Zkus si to: přidej media query a pomalu zužuj okno prohlížeče — uvidíš přesný moment, kdy se styl změní.
+  </div>
+
+  <h3>Praktický příklad: navigace na mobilu pod sebe</h3>
+  <p>Pokud máš v navigaci více odkazů vedle sebe, na mobilu se nevejdou. Toto je nejjednodušší řešení:</p>
+
+<pre><span class="hl-cmt">/* Navigace — základní styl (počítač) */</span>
+<span class="hl-sel">nav</span> {
+  <span class="hl-prop">display</span>: <span class="hl-val">flex</span>;
+  <span class="hl-prop">gap</span>: <span class="hl-val">1rem</span>;
+}
+
+<span class="hl-cmt">/* Na mobilu: odkazy pod sebe */</span>
+<span class="hl-sel">@media (max-width: 600px)</span> {
+  <span class="hl-sel">nav</span> {
+    <span class="hl-prop">flex-direction</span>: <span class="hl-val">column</span>;
+  }
+}</pre>
+</section>
+
+<hr class="section-divider">
+
+<!-- ====================================================
+     Krok 4 — Flexbox pro rozmístění
+     ==================================================== -->
+<section class="section">
+  <h2>Krok 4 — Flexbox: pružné rozmístění prvků</h2>
+
+  <p>Flexbox je CSS způsob, jak rozmístit prvky vedle sebe — a přimět je, ať se přizpůsobí šířce obrazovky.</p>
+
+  <h3>Příklad: kartičky vedle sebe (na počítači) a pod sebou (na mobilu)</h3>
+
+  <p>HTML — tři kartičky:</p>
+<pre><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"karty"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"karta"</span><span class="hl-tag">&gt;</span>Karta 1<span class="hl-tag">&lt;/div&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"karta"</span><span class="hl-tag">&gt;</span>Karta 2<span class="hl-tag">&lt;/div&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"karta"</span><span class="hl-tag">&gt;</span>Karta 3<span class="hl-tag">&lt;/div&gt;</span>
+<span class="hl-tag">&lt;/div&gt;</span></pre>
+
+  <p>CSS — flexbox s automatickým zalamováním:</p>
+<pre><span class="hl-sel">.karty</span> {
+  <span class="hl-prop">display</span>: <span class="hl-val">flex</span>;
+  <span class="hl-prop">flex-wrap</span>: <span class="hl-val">wrap</span>;    <span class="hl-cmt">/* zalomí na nový řádek, když se nevejdou */</span>
+  <span class="hl-prop">gap</span>: <span class="hl-val">1rem</span>;           <span class="hl-cmt">/* mezera mezi kartami */</span>
+}
+
+<span class="hl-sel">.karta</span> {
+  <span class="hl-prop">flex</span>: <span class="hl-val">1 1 200px</span>;     <span class="hl-cmt">/* minimální šířka 200px, pak se roztáhne */</span>
+  <span class="hl-prop">background</span>: <span class="hl-val">#f0f0f0</span>;
+  <span class="hl-prop">padding</span>: <span class="hl-val">1rem</span>;
+  <span class="hl-prop">border-radius</span>: <span class="hl-val">8px</span>;
+}</pre>
+
+  <div class="tip">
+    <code>flex: 1 1 200px</code> — čti jako: „karta se může roztahovat a smršťovat, ale nikdy nebude užší než 200 px". Na mobilu bude každá karta přes celou šířku.
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ====================================================
+     Krok 5 — Hotová šablona responzivního webu
+     ==================================================== -->
+<section class="section">
+  <h2>Krok 5 — Šablona: celý responzivní web</h2>
+
+  <p>Zkopíruj tento kód do svého <code>index.html</code> a uprav obsah. Obsahuje vše z předchozích kroků.</p>
+
+<pre><span class="hl-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="hl-tag">&lt;html</span> <span class="hl-attr">lang</span>=<span class="hl-val">"cs"</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;head&gt;</span>
+  <span class="hl-tag">&lt;meta</span> <span class="hl-attr">charset</span>=<span class="hl-val">"UTF-8"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;meta</span> <span class="hl-attr">name</span>=<span class="hl-val">"viewport"</span> <span class="hl-attr">content</span>=<span class="hl-val">"width=device-width, initial-scale=1.0"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;title&gt;</span>Můj web<span class="hl-tag">&lt;/title&gt;</span>
+  <span class="hl-tag">&lt;style&gt;</span>
+    <span class="hl-sel">*</span> { <span class="hl-prop">box-sizing</span>: <span class="hl-val">border-box</span>; <span class="hl-prop">margin</span>: <span class="hl-val">0</span>; <span class="hl-prop">padding</span>: <span class="hl-val">0</span>; }
+
+    <span class="hl-sel">body</span> {
+      <span class="hl-prop">font-family</span>: <span class="hl-val">Arial, sans-serif</span>;
+      <span class="hl-prop">max-width</span>: <span class="hl-val">900px</span>;
+      <span class="hl-prop">margin</span>: <span class="hl-val">0 auto</span>;
+      <span class="hl-prop">padding</span>: <span class="hl-val">0 1rem</span>;
+    }
+
+    <span class="hl-sel">nav</span> {
+      <span class="hl-prop">display</span>: <span class="hl-val">flex</span>;
+      <span class="hl-prop">gap</span>: <span class="hl-val">1rem</span>;
+      <span class="hl-prop">padding</span>: <span class="hl-val">1rem 0</span>;
+      <span class="hl-prop">border-bottom</span>: <span class="hl-val">2px solid #333</span>;
+    }
+
+    <span class="hl-sel">img</span> { <span class="hl-prop">max-width</span>: <span class="hl-val">100%</span>; <span class="hl-prop">height</span>: <span class="hl-val">auto</span>; }
+
+    <span class="hl-sel">.karty</span> {
+      <span class="hl-prop">display</span>: <span class="hl-val">flex</span>;
+      <span class="hl-prop">flex-wrap</span>: <span class="hl-val">wrap</span>;
+      <span class="hl-prop">gap</span>: <span class="hl-val">1rem</span>;
+      <span class="hl-prop">margin</span>: <span class="hl-val">2rem 0</span>;
+    }
+
+    <span class="hl-sel">.karta</span> {
+      <span class="hl-prop">flex</span>: <span class="hl-val">1 1 200px</span>;
+      <span class="hl-prop">background</span>: <span class="hl-val">#e8f4f8</span>;
+      <span class="hl-prop">padding</span>: <span class="hl-val">1rem</span>;
+      <span class="hl-prop">border-radius</span>: <span class="hl-val">8px</span>;
+    }
+
+    <span class="hl-cmt">/* Mobil: navigace pod sebe */</span>
+    <span class="hl-sel">@media (max-width: 600px)</span> {
+      <span class="hl-sel">nav</span> { <span class="hl-prop">flex-direction</span>: <span class="hl-val">column</span>; }
+    }
+  <span class="hl-tag">&lt;/style&gt;</span>
+<span class="hl-tag">&lt;/head&gt;</span>
+<span class="hl-tag">&lt;body&gt;</span>
+  <span class="hl-tag">&lt;nav&gt;</span>
+    <span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-val">"index.html"</span><span class="hl-tag">&gt;</span>Domů<span class="hl-tag">&lt;/a&gt;</span>
+    <span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-val">"o-mne.html"</span><span class="hl-tag">&gt;</span>O mně<span class="hl-tag">&lt;/a&gt;</span>
+    <span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-val">"projekty.html"</span><span class="hl-tag">&gt;</span>Projekty<span class="hl-tag">&lt;/a&gt;</span>
+  <span class="hl-tag">&lt;/nav&gt;</span>
+
+  <span class="hl-tag">&lt;h1</span> <span class="hl-attr">style</span>=<span class="hl-val">"margin: 2rem 0 1rem"</span><span class="hl-tag">&gt;</span>Vítej na mém webu<span class="hl-tag">&lt;/h1&gt;</span>
+
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"karty"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"karta"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;h2&gt;</span>Karta 1<span class="hl-tag">&lt;/h2&gt;</span>
+      <span class="hl-tag">&lt;p&gt;</span>Obsah první karty.<span class="hl-tag">&lt;/p&gt;</span>
+    <span class="hl-tag">&lt;/div&gt;</span>
+    <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"karta"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;h2&gt;</span>Karta 2<span class="hl-tag">&lt;/h2&gt;</span>
+      <span class="hl-tag">&lt;p&gt;</span>Obsah druhé karty.<span class="hl-tag">&lt;/p&gt;</span>
+    <span class="hl-tag">&lt;/div&gt;</span>
+    <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"karta"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;h2&gt;</span>Karta 3<span class="hl-tag">&lt;/h2&gt;</span>
+      <span class="hl-tag">&lt;p&gt;</span>Obsah třetí karty.<span class="hl-tag">&lt;/p&gt;</span>
+    <span class="hl-tag">&lt;/div&gt;</span>
+  <span class="hl-tag">&lt;/div&gt;</span>
+<span class="hl-tag">&lt;/body&gt;</span>
+<span class="hl-tag">&lt;/html&gt;</span></pre>
+
+</section>
+
+<hr class="section-divider">
+
+<!-- ====================================================
+     Úkoly
+     ==================================================== -->
+<section class="section">
+  <h2>Zadání — tři úrovně</h2>
+
+  <h3>🟢 Základní</h3>
+  <ol class="steps">
+    <li>Zkontroluj, že tvůj web má <code>meta viewport</code> tag.</li>
+    <li>Přidej do CSS: <code>img { max-width: 100%; height: auto; }</code></li>
+    <li>Otevři web na mobilu nebo zúžením okna — vypadá lépe?</li>
+  </ol>
+
+  <h3>🟣 Rozšíření</h3>
+  <ol class="steps">
+    <li>Přidej na stránku navigaci s alespoň 3 odkazy.</li>
+    <li>Nastyl ji pomocí flexboxu.</li>
+    <li>Přidej media query, která na mobilu (do 600 px) zobrazí navigaci pod sebe.</li>
+  </ol>
+
+  <h3>🔴 Výzva</h3>
+  <ol class="steps">
+    <li>Vytvoř layout „dvě sekce vedle sebe" (například text + obrázek).</li>
+    <li>Na mobilu se sekce zobrazí pod sebou.</li>
+    <li>Bonus: přidej <code>:hover</code> efekt na kartičky a plynulý přechod pomocí <code>transition</code>.</li>
+  </ol>
+</section>
+
+<hr class="section-divider">
+
+<!-- ====================================================
+     Slovníček
+     ==================================================== -->
+<section class="section">
+  <h2>Slovníček pojmů</h2>
+
+  <table>
+    <thead>
+      <tr><th>Pojem</th><th>Vysvětlení</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>viewport</code></td><td>Viditelná oblast stránky v prohlížeči</td></tr>
+      <tr><td><code>media query</code></td><td>CSS podmínka platná jen při určité šířce obrazovky</td></tr>
+      <tr><td><code>flexbox</code></td><td>Způsob rozmístění prvků vedle sebe s pružnou šířkou</td></tr>
+      <tr><td><code>max-width</code></td><td>Maximální šířka prvku — nepřeroste ji, ale může být užší</td></tr>
+      <tr><td><code>flex-wrap: wrap</code></td><td>Prvky se zalamují na nový řádek, když se nevejdou</td></tr>
+      <tr><td><code>box-sizing: border-box</code></td><td>Padding se počítá dovnitř šířky, ne přidává navíc</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer style="border-top:1px solid var(--border);padding-top:18px;margin-top:8px;font-size:13px;color:var(--tx-3)">
+  Autor: <strong style="color:var(--tx-2)">David</strong> · Montessori ZŠ Archa ·
+  <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener" style="color:var(--tx-2);text-decoration:none">CC BY-SA 4.0</a>
+</footer>
+
+</div>
+<script>
+function toggleDark(){var d=document.documentElement.getAttribute('data-dark')==='true';document.documentElement.setAttribute('data-dark',String(!d));localStorage.setItem('dark',String(!d));document.getElementById('dark-btn').textContent=!d?'☀ Světlý':'☾ Tmavý';}
+if(localStorage.getItem('dark')==='true')document.getElementById('dark-btn').textContent='☀ Světlý';
+</script>
+</body>
+</html>
