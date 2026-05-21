@@ -137,7 +137,7 @@
   </div>
 
   <h3>Praktický příklad: navigace na mobilu pod sebe</h3>
-  <p>Pokud máš v navigaci více odkazů vedle sebe, na mobilu se nevejdou. Toto je nejjednodušší řešení:</p>
+  <p>Pokud máš v navigaci více odkazů vedle sebe, na mobilu se nevejdou. Do <code>style.css</code> přidej:</p>
 
 <pre><span class="hl-cmt">/* Navigace — základní styl (počítač) */</span>
 <span class="hl-sel">nav</span> {
@@ -165,14 +165,14 @@
 
   <h3>Příklad: kartičky vedle sebe (na počítači) a pod sebou (na mobilu)</h3>
 
-  <p>HTML — tři kartičky:</p>
+  <p><code>index.html</code> — tři kartičky:</p>
 <pre><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"karty"</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"karta"</span><span class="hl-tag">&gt;</span>Karta 1<span class="hl-tag">&lt;/div&gt;</span>
   <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"karta"</span><span class="hl-tag">&gt;</span>Karta 2<span class="hl-tag">&lt;/div&gt;</span>
   <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"karta"</span><span class="hl-tag">&gt;</span>Karta 3<span class="hl-tag">&lt;/div&gt;</span>
 <span class="hl-tag">&lt;/div&gt;</span></pre>
 
-  <p>CSS — flexbox s automatickým zalamováním:</p>
+  <p><code>style.css</code> — flexbox s automatickým zalamováním:</p>
 <pre><span class="hl-sel">.karty</span> {
   <span class="hl-prop">display</span>: <span class="hl-val">flex</span>;
   <span class="hl-prop">flex-wrap</span>: <span class="hl-val">wrap</span>;    <span class="hl-cmt">/* zalomí na nový řádek, když se nevejdou */</span>
@@ -199,52 +199,16 @@
 <section class="section">
   <h2>Krok 5 — Šablona: celý responzivní web</h2>
 
-  <p>Zkopíruj tento kód do svého <code>index.html</code> a uprav obsah. Obsahuje vše z předchozích kroků.</p>
+  <p>Dva soubory ve stejné složce — zkopíruj každý zvlášť a uprav obsah.</p>
 
+  <p><code>index.html</code>:</p>
 <pre><span class="hl-tag">&lt;!DOCTYPE html&gt;</span>
 <span class="hl-tag">&lt;html</span> <span class="hl-attr">lang</span>=<span class="hl-val">"cs"</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;head&gt;</span>
   <span class="hl-tag">&lt;meta</span> <span class="hl-attr">charset</span>=<span class="hl-val">"UTF-8"</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;meta</span> <span class="hl-attr">name</span>=<span class="hl-val">"viewport"</span> <span class="hl-attr">content</span>=<span class="hl-val">"width=device-width, initial-scale=1.0"</span><span class="hl-tag">&gt;</span>
   <span class="hl-tag">&lt;title&gt;</span>Můj web<span class="hl-tag">&lt;/title&gt;</span>
-  <span class="hl-tag">&lt;style&gt;</span>
-    <span class="hl-sel">*</span> { <span class="hl-prop">box-sizing</span>: <span class="hl-val">border-box</span>; <span class="hl-prop">margin</span>: <span class="hl-val">0</span>; <span class="hl-prop">padding</span>: <span class="hl-val">0</span>; }
-
-    <span class="hl-sel">body</span> {
-      <span class="hl-prop">font-family</span>: <span class="hl-val">Arial, sans-serif</span>;
-      <span class="hl-prop">max-width</span>: <span class="hl-val">900px</span>;
-      <span class="hl-prop">margin</span>: <span class="hl-val">0 auto</span>;
-      <span class="hl-prop">padding</span>: <span class="hl-val">0 1rem</span>;
-    }
-
-    <span class="hl-sel">nav</span> {
-      <span class="hl-prop">display</span>: <span class="hl-val">flex</span>;
-      <span class="hl-prop">gap</span>: <span class="hl-val">1rem</span>;
-      <span class="hl-prop">padding</span>: <span class="hl-val">1rem 0</span>;
-      <span class="hl-prop">border-bottom</span>: <span class="hl-val">2px solid #333</span>;
-    }
-
-    <span class="hl-sel">img</span> { <span class="hl-prop">max-width</span>: <span class="hl-val">100%</span>; <span class="hl-prop">height</span>: <span class="hl-val">auto</span>; }
-
-    <span class="hl-sel">.karty</span> {
-      <span class="hl-prop">display</span>: <span class="hl-val">flex</span>;
-      <span class="hl-prop">flex-wrap</span>: <span class="hl-val">wrap</span>;
-      <span class="hl-prop">gap</span>: <span class="hl-val">1rem</span>;
-      <span class="hl-prop">margin</span>: <span class="hl-val">2rem 0</span>;
-    }
-
-    <span class="hl-sel">.karta</span> {
-      <span class="hl-prop">flex</span>: <span class="hl-val">1 1 200px</span>;
-      <span class="hl-prop">background</span>: <span class="hl-val">#e8f4f8</span>;
-      <span class="hl-prop">padding</span>: <span class="hl-val">1rem</span>;
-      <span class="hl-prop">border-radius</span>: <span class="hl-val">8px</span>;
-    }
-
-    <span class="hl-cmt">/* Mobil: navigace pod sebe */</span>
-    <span class="hl-sel">@media (max-width: 600px)</span> {
-      <span class="hl-sel">nav</span> { <span class="hl-prop">flex-direction</span>: <span class="hl-val">column</span>; }
-    }
-  <span class="hl-tag">&lt;/style&gt;</span>
+  <span class="hl-tag">&lt;link</span> <span class="hl-attr">rel</span>=<span class="hl-val">"stylesheet"</span> <span class="hl-attr">href</span>=<span class="hl-val">"style.css"</span><span class="hl-tag">&gt;</span>
 <span class="hl-tag">&lt;/head&gt;</span>
 <span class="hl-tag">&lt;body&gt;</span>
   <span class="hl-tag">&lt;nav&gt;</span>
@@ -253,7 +217,7 @@
     <span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-val">"projekty.html"</span><span class="hl-tag">&gt;</span>Projekty<span class="hl-tag">&lt;/a&gt;</span>
   <span class="hl-tag">&lt;/nav&gt;</span>
 
-  <span class="hl-tag">&lt;h1</span> <span class="hl-attr">style</span>=<span class="hl-val">"margin: 2rem 0 1rem"</span><span class="hl-tag">&gt;</span>Vítej na mém webu<span class="hl-tag">&lt;/h1&gt;</span>
+  <span class="hl-tag">&lt;h1&gt;</span>Vítej na mém webu<span class="hl-tag">&lt;/h1&gt;</span>
 
   <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"karty"</span><span class="hl-tag">&gt;</span>
     <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"karta"</span><span class="hl-tag">&gt;</span>
@@ -271,6 +235,44 @@
   <span class="hl-tag">&lt;/div&gt;</span>
 <span class="hl-tag">&lt;/body&gt;</span>
 <span class="hl-tag">&lt;/html&gt;</span></pre>
+
+  <p><code>style.css</code>:</p>
+<pre><span class="hl-sel">*</span> { <span class="hl-prop">box-sizing</span>: <span class="hl-val">border-box</span>; <span class="hl-prop">margin</span>: <span class="hl-val">0</span>; <span class="hl-prop">padding</span>: <span class="hl-val">0</span>; }
+
+<span class="hl-sel">body</span> {
+  <span class="hl-prop">font-family</span>: <span class="hl-val">Arial, sans-serif</span>;
+  <span class="hl-prop">max-width</span>: <span class="hl-val">900px</span>;
+  <span class="hl-prop">margin</span>: <span class="hl-val">0 auto</span>;
+  <span class="hl-prop">padding</span>: <span class="hl-val">0 1rem</span>;
+}
+
+<span class="hl-sel">nav</span> {
+  <span class="hl-prop">display</span>: <span class="hl-val">flex</span>;
+  <span class="hl-prop">gap</span>: <span class="hl-val">1rem</span>;
+  <span class="hl-prop">padding</span>: <span class="hl-val">1rem 0</span>;
+  <span class="hl-prop">border-bottom</span>: <span class="hl-val">2px solid #333</span>;
+}
+
+<span class="hl-sel">img</span> { <span class="hl-prop">max-width</span>: <span class="hl-val">100%</span>; <span class="hl-prop">height</span>: <span class="hl-val">auto</span>; }
+
+<span class="hl-sel">.karty</span> {
+  <span class="hl-prop">display</span>: <span class="hl-val">flex</span>;
+  <span class="hl-prop">flex-wrap</span>: <span class="hl-val">wrap</span>;
+  <span class="hl-prop">gap</span>: <span class="hl-val">1rem</span>;
+  <span class="hl-prop">margin</span>: <span class="hl-val">2rem 0</span>;
+}
+
+<span class="hl-sel">.karta</span> {
+  <span class="hl-prop">flex</span>: <span class="hl-val">1 1 200px</span>;
+  <span class="hl-prop">background</span>: <span class="hl-val">#e8f4f8</span>;
+  <span class="hl-prop">padding</span>: <span class="hl-val">1rem</span>;
+  <span class="hl-prop">border-radius</span>: <span class="hl-val">8px</span>;
+}
+
+<span class="hl-cmt">/* Mobil: navigace pod sebe */</span>
+<span class="hl-sel">@media (max-width: 600px)</span> {
+  <span class="hl-sel">nav</span> { <span class="hl-prop">flex-direction</span>: <span class="hl-val">column</span>; }
+}</pre>
 
 </section>
 
