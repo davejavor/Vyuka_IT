@@ -1,24 +1,23 @@
-# Přidání stránky do navigace
+# Přidání stránky na rozcestník
 
-Přidej existující HTML soubor do navigačního menu a rozcestníku.
+Přidej existující HTML soubor na rozcestník (`index.html` → `app.jsx`).
 
 ## Vstupní parametry
-Zeptej se na:
+Zeptej se na (co jde vyčíst ze souboru, jen nabídni k potvrzení):
 1. **Cesta k souboru** (např. `hardware/novy-soubor.html`)
-2. **Label v menu** (text zobrazený v dropdown)
-3. **Label na kartě** (badge text pro index.html)
-4. **Popis** (krátký text pro kartu v index.html)
+2. **Kategorie** — klíč z `CAT`: `web` / `network` / `hardware` / `security` / `prog`
+3. **Badge** (krátký label, např. HTML, NET, HW, SCR)
+4. **Typ** — `Přehled` / `Návod` / `Tahák` / `Projekt`
+5. **Titulek a popis** karty (výchozí: `<h1>` a `.subtitle` ze stránky)
 
 ## Postup
-1. Přidej záznam do správné kategorie v `NAV_MENU` v `components.js`
-2. Pokud je kategorie zakomentovaná, odkomentuj ji
-3. Přidej kartu do správné sekce v `index.html`
-4. Zvol CSS třídu barvy karty podle kategorie:
-   - web/html:    `card--html`     (#1a56a0)
-   - web/css:     `card--css`      (#1a7a3c)
-   - web/github:  `card--github`   (#8b3a00)
-   - network:     `card--network`  (#1a6b5a)
-   - hardware:    `card--hardware` (#2c3e50)
-   - bezpecnost:  `card--security` (#8b2a5c)
-   - programovani / data / ai: přidej novou třídu do `<style>` v index.html
-5. Commitni `components.js` a `index.html`
+1. Přidej záznam do pole `MATS` v `app.jsx`, ke kartám stejné kategorie:
+   ```js
+   { id:'kratke-id', cat:'hardware', badge:'HW', type:'Návod', title:'Titulek', desc:'Popis', href:'hardware/novy-soubor.html' },
+   ```
+   `id` musí být unikátní.
+2. Pokud kategorie v `CAT` neexistuje, přidej ji (`label`, `color`, `light`, `glow` v oklch) a doplň tabulku barev v CLAUDE.md
+3. Zkontroluj, že breadcrumb a badge stránky mají stejnou barvu jako kategorie v `CAT`
+4. Commitni `app.jsx` (a CLAUDE.md, pokud se měnil)
+
+`components.js` (`NAV_MENU`) je legacy a stránky ho nenačítají — není potřeba ho upravovat.

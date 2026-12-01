@@ -15,7 +15,7 @@ URL: https://jadelab.cz/Vyuka_IT/ (také https://davejavor.github.io/Vyuka_IT/)
 ├── navody-print.css        # Starý stylesheet — žádná stránka ho nepoužívá (legacy)
 ├── tweaks-panel.jsx        # Pomocný panel (nepoužívá se v obsahu)
 ├── CLAUDE.md               # Tento soubor
-├── .claude/commands/       # Slash příkazy (POZOR: zatím popisují starý systém)
+├── .claude/commands/       # Slash příkazy (/new-tutorial, /add-to-nav, /check-links)
 │
 ├── web/                    # HTML, CSS, GitHub tutoriály
 ├── network/                # IP, DNS, protokoly, internet
