@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scratch – Chytačka | IT Návody</title>
+  <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script>if(localStorage.getItem('dark')==='true')document.documentElement.setAttribute('data-dark','true');</script>
+  <style>
+    /* ── Lokální styly: obrázky a Scratch bloky (jen pro tuto stránku) ── */
+    figure { margin: 14px 0; }
+    figure img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--rad-sm); display: block; }
+    figure.small img { max-width: 320px; }
+    figcaption { font-size: 13px; color: var(--tx-3); margin-top: 6px; }
+
+    .sb-script { display: inline-block; margin: 10px 0; font-size: 13px; font-weight: 600; line-height: 1.2; }
+    .sb { color: #fff; padding: 7px 10px; border-radius: 4px; margin: 0 0 2px; width: fit-content; min-width: 140px; }
+    .sb.hat { border-radius: 14px 14px 4px 4px; padding-top: 12px; }
+    .sb-c { margin: 0 0 2px; width: fit-content; min-width: 180px; }
+    .sb-c > .sb { margin: 0; border-radius: 4px 4px 0 0; }
+    .sb-c > .sb-body { border-left: 14px solid; padding: 2px 0 2px 4px; min-height: 18px; }
+    .sb-c > .sb-foot { height: 12px; border-radius: 0 0 4px 4px; }
+    .sb .in { background: #fff; color: #333; border-radius: 10px; padding: 1px 8px; margin: 0 2px; font-weight: 500; }
+    .sb .dd { background: rgba(0,0,0,.15); border-radius: 10px; padding: 1px 8px; margin: 0 2px; }
+    .sb .rep { background: #59C059; border: 1px solid #389438; border-radius: 12px; padding: 2px 6px; margin: 0 2px; }
+    .sb .bool { background: #5CB1D6; border: 1px solid #2E8EB8; padding: 2px 10px; margin: 0 2px; clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%); }
+    .sb .bool.op { background: #59C059; border-color: #389438; }
+    .sb .var { background: #4C97FF; border-radius: 12px; padding: 1px 8px; margin: 0 2px; }
+
+    .ev  { background: #FFBF00; } .ev.sb-c > .sb-body, .ev.sb-foot { border-color: #FFBF00; }
+    .mo  { background: #4C97FF; }
+    .lo  { background: #9966FF; }
+    .so  { background: #CF63CF; }
+    .ct  { background: #FFAB19; }
+    .ct-c > .sb-body { border-color: #FFAB19; } .ct-c > .sb-foot { background: #FFAB19; }
+    .se  { background: #5CB1D6; }
+    .op  { background: #59C059; }
+    .va  { background: #FF8C1A; }
+
+    .scripts { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+    .check li { list-style: "☐  "; }
+
+    @media print {
+      .sb-script { font-size: 8pt; }
+      figure.screen { display: none; } /* screenshoty v tisku vynecháme, bloky jsou vykreslené */
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <nav class="breadcrumb">
+      <a class="bc-link" href="../index.html" style="text-decoration:none">IT Návody</a>
+      <span class="bc-sep">/</span>
+      <span style="color:oklch(55% 0.16 85)">Programování</span>
+      <span class="bc-sep">/</span>
+      <span class="bc-cur">Scratch – Chytačka</span>
+    </nav>
+    <div class="header-spacer"></div>
+    <button class="icon-btn no-print" onclick="window.print()">🖨 Tisknout</button>
+    <button class="icon-btn no-print" id="dark-btn" onclick="toggleDark()">☾ Tmavý</button>
+  </div>
+</header>
+
+<div class="doc-wrap">
+
+<header class="doc-header">
+  <span class="badge" style="color:oklch(55% 0.16 85);background:oklch(95% 0.06 85);border:1px solid oklch(55% 0.16 85 / 30%)">Scratch</span>
+  <h1>Chytačka — chyť padající jablka</h1>
+  <p class="subtitle">Jednoduchá hra: misku ovládáš myší, chytáš jablka padající z nebe a sbíráš body</p>
+</header>
+
+<nav class="no-print" aria-label="Obsah stránky">
+  <h2>Obsah</h2>
+  <ol>
+    <li><a href="#uvod">Co vytvoříme</a></li>
+    <li><a href="#potrebujes">Co budeš potřebovat</a></li>
+    <li><a href="#postup">Postup</a></li>
+    <li><a href="#jak-to-funguje">Jak to funguje</a></li>
+    <li><a href="#test">Otestuj svou hru</a></li>
+    <li><a href="#tipy">Časté chyby</a></li>
+    <li><a href="#vyzvy">Výzvy pro pokročilé</a></li>
+  </ol>
+</nav>
+
+<!-- ===================== ÚVOD ===================== -->
+<section id="uvod" class="section">
+  <h2>Co vytvoříme</h2>
+  <p>Postavíme hru, ve které z nebe náhodně padají jablka a my je chytáme do misky. Miska jezdí za myší jen doleva a doprava. Každé chycené jablko přidá jeden bod.</p>
+
+  <figure class="screen">
+    <img src="img/chytacka-prehled.png" alt="Scratch editor s hotovou hrou: vlevo kód misky, vpravo scéna se stromem, miskou a skóre 31">
+    <figcaption>Hotová hra: vpravo nahoře je skóre, dole miska, vlevo její kód.</figcaption>
+  </figure>
+
+  <p>Při stavbě se naučíme:</p>
+  <ul>
+    <li><strong>sledování myši</strong> — postava jezdí za kurzorem,</li>
+    <li><strong>klony</strong> — jedna postava vyrábí spoustu svých kopií,</li>
+    <li><strong>náhodu</strong> — jablka padají na různých místech a v různou dobu,</li>
+    <li><strong>proměnnou</strong> — počítání skóre,</li>
+    <li><strong>cyklus s podmínkou</strong> — „opakuj, dokud nenastane…“.</li>
+  </ul>
+</section>
+
+<section id="potrebujes" class="section">
+  <h2>Co budeš potřebovat</h2>
+  <ul>
+    <li>Chromebook nebo PC s prohlížečem</li>
+    <li>Scratch na <a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">scratch.mit.edu</a> (s přihlášením se ti projekt uloží)</li>
+    <li>Asi 45–60 minut</li>
+  </ul>
+  <div class="tip">
+    <strong>💡 Tip:</strong> Jazyk Scratche přepneš na češtinu přes ikonu glóbu vlevo nahoře. Názvy bloků v návodu jsou česky.
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ===================== POSTUP ===================== -->
+<section id="postup">
+  <h2>Postup</h2>
+
+  <ol class="steps">
+    <li>
+      <h3>Nový projekt a postavy</h3>
+      <p>Založ nový projekt. Kocoura nepotřebujeme, smaž ho (ikona koše u postavy).</p>
+      <p>Najeď myší na kulaté tlačítko <strong>Vyber postavu</strong> vpravo dole a klikni na <strong>lupu</strong>. Do vyhledávání napiš <code>Bowl</code> (miska) a přidej ji. Stejně přidej <code>Apple</code> (jablko).</p>
+      <div class="two-col">
+        <figure class="small screen">
+          <img src="img/chytacka-vyber-postavu.png" alt="Menu Vyber postavu s lupou">
+          <figcaption>Lupa = vyhledání v knihovně postav</figcaption>
+        </figure>
+        <figure class="small screen">
+          <img src="img/chytacka-postavy.png" alt="Seznam postav: Bowl a Apple">
+          <figcaption>Takhle mají vypadat tvoje postavy</figcaption>
+        </figure>
+      </div>
+    </li>
+
+    <li>
+      <h3>Pozadí</h3>
+      <p>Úplně vpravo dole klikni na <strong>Vyber pozadí</strong> a dej tam, co se ti líbí, třeba zahradu nebo strom. Hra bude fungovat s jakýmkoli pozadím.</p>
+    </li>
+
+    <li>
+      <h3>Miska jezdí za myší</h3>
+      <p>Klikni na postavu <strong>Bowl</strong> a slož tento skript:</p>
+      <div class="sb-script">
+        <div class="sb hat ev">po kliknutí na 🏁</div>
+        <div class="sb mo">skoč na x: <span class="in">0</span> y: <span class="in">-154</span></div>
+        <div class="sb-c ct-c">
+          <div class="sb ct">opakuj stále</div>
+          <div class="sb-body">
+            <div class="sb mo">skoč na <span class="dd">ukazatel myši ▾</span></div>
+            <div class="sb mo">nastav y na <span class="in">-154</span></div>
+          </div>
+          <div class="sb-foot"></div>
+        </div>
+      </div>
+      <p><strong>Proč dva bloky v cyklu?</strong> Blok <em>skoč na ukazatel myši</em> by misku přesunul i nahoru a dolů. Hned potom ji proto vrátíme dolů na <code>y = -154</code>. Výsledek: miska se hýbe jen vodorovně.</p>
+      <p>Bloky najdeš v kategoriích: žlutá <strong>Události</strong>, modrá <strong>Pohyb</strong>, oranžová <strong>Ovládání</strong>.</p>
+      <figure class="small screen">
+        <img src="img/chytacka-kos-kod.png" alt="Skript misky ve Scratchi">
+        <figcaption>Skript misky ve Scratchi</figcaption>
+      </figure>
+    </li>
+
+    <li>
+      <h3>Proměnná Skore</h3>
+      <p>V kategorii <strong>Proměnné</strong> klikni na <strong>Vytvoř proměnnou</strong>, pojmenuj ji <code>Skore</code> a nech zapnuté <em>Pro všechny postavy</em>. Na scéně se objeví oranžové počítadlo.</p>
+      <div class="tip">
+        <strong>💡 Tip:</strong> Název klidně napiš bez háčků (<code>Skore</code>). Ve Scratchi diakritika funguje, ale bez ní se proměnná líp hledá a píše.
+      </div>
+    </li>
+
+    <li>
+      <h3>Jablko: továrna na klony</h3>
+      <p>Klikni na postavu <strong>Apple</strong>. První skript nedělá padající jablko, ale <strong>továrnu</strong>. Originální jablko se schová nahoře a každých pár sekund vyrobí svou kopii (klon).</p>
+      <div class="sb-script">
+        <div class="sb hat ev">po kliknutí na 🏁</div>
+        <div class="sb va">nastav <span class="dd">Skore ▾</span> na <span class="in">0</span></div>
+        <div class="sb mo">skoč na x: <span class="in">0</span> y: <span class="in">187</span></div>
+        <div class="sb lo">skryj se</div>
+        <div class="sb-c ct-c">
+          <div class="sb ct">opakuj stále</div>
+          <div class="sb-body">
+            <div class="sb ct">čekej <span class="rep">náhodné číslo od <span class="in">0</span> do <span class="in">4</span></span> sekund</div>
+            <div class="sb ct">klonuj <span class="dd">sebe ▾</span></div>
+          </div>
+          <div class="sb-foot"></div>
+        </div>
+      </div>
+      <ul>
+        <li><code>nastav Skore na 0</code>: každá nová hra začíná od nuly.</li>
+        <li><code>y: 187</code>: horní okraj scény (scéna sahá od −180 do 180).</li>
+        <li><code>skryj se</code>: originál nechceme vidět, je to jen „výrobna“.</li>
+        <li><code>náhodné číslo od 0 do 4</code>: jablka nepadají v pravidelném rytmu, takže hra není předvídatelná.</li>
+      </ul>
+    </li>
+
+    <li>
+      <h3>Jablko: co dělá každý klon</h3>
+      <p>Do stejné postavy (Apple) přidáme druhý skript. Ten se spustí pro <strong>každý klon zvlášť</strong>:</p>
+      <div class="sb-script">
+        <div class="sb hat ct">když startuje můj klon</div>
+        <div class="sb mo">nastav x na <span class="rep">náhodné číslo od <span class="in">-210</span> do <span class="in">210</span></span></div>
+        <div class="sb lo">ukaž se</div>
+        <div class="sb-c ct-c">
+          <div class="sb ct">opakuj dokud nenastane <span class="bool">dotýkáš se <span class="dd">Bowl ▾</span> ?</span></div>
+          <div class="sb-body">
+            <div class="sb mo">změň y o <span class="in">-3</span></div>
+            <div class="sb-c ct-c">
+              <div class="sb ct">když <span class="bool op"><span class="var">y</span> &lt; <span class="in">-160</span></span> tak</div>
+              <div class="sb-body">
+                <div class="sb-c ct-c">
+                  <div class="sb ct">opakuj <span class="in">6</span> krát</div>
+                  <div class="sb-body">
+                    <div class="sb mo">změň y o <span class="in">-3</span></div>
+                  </div>
+                  <div class="sb-foot"></div>
+                </div>
+                <div class="sb ct">zruš tento klon</div>
+              </div>
+              <div class="sb-foot"></div>
+            </div>
+          </div>
+          <div class="sb-foot"></div>
+        </div>
+        <div class="sb va">změň <span class="dd">Skore ▾</span> o <span class="in">1</span></div>
+        <div class="sb ct">zruš tento klon</div>
+      </div>
+
+      <p>Projdeme to řádek po řádku:</p>
+      <ol>
+        <li>Klon si vylosuje <strong>vodorovnou pozici</strong> (−210 až 210, aby nebyl napůl mimo scénu).</li>
+        <li><code>ukaž se</code>: klon zdědil po originálu, že je schovaný. Bez tohohle bloku by padala neviditelná jablka!</li>
+        <li><code>opakuj dokud nenastane dotýkáš se Bowl?</code>: jablko padá (po 3 krocích dolů), <strong>dokud se nedotkne misky</strong>.</li>
+        <li><code>když y &lt; -160</code>: jablko minulo misku a dopadlo na zem. Ještě kousek propadne (6× o −3), aby zmizelo za okrajem, a klon se zruší. Bod nedostaneme.</li>
+        <li>Když cyklus skončí dotykem s miskou, <code>změň Skore o 1</code> a klon zmizí.</li>
+      </ol>
+
+      <div class="warning">
+        <strong>⚠️ Pozor na pořadí:</strong> <code>změň Skore o 1</code> musí být <strong>pod</strong> cyklem, ne uvnitř. Jinak by body naskakovaly při každém kroku pádu.
+      </div>
+
+      <figure class="screen">
+        <img src="img/chytacka-jablko-kod.png" alt="Oba skripty jablka ve Scratchi">
+        <figcaption>Oba skripty jablka ve Scratchi: vlevo továrna, vpravo klon</figcaption>
+      </figure>
+    </li>
+
+    <li>
+      <h3>Spusť a hraj</h3>
+      <p>Klikni na zelenou vlajku 🏁 a chytej. Funguje? Ulož projekt (<strong>Soubor → Uložit nyní</strong>) a pokračuj testováním.</p>
+    </li>
+  </ol>
+</section>
+
+<hr class="section-divider">
+
+<!-- ===================== JAK TO FUNGUJE ===================== -->
+<section id="jak-to-funguje" class="section">
+  <h2>Jak to funguje</h2>
+  <table>
+    <thead>
+      <tr><th>Pojem</th><th>Co to je</th><th>Kde ve hře</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Souřadnice</strong></td><td>Poloha na scéně: x od −240 (vlevo) do 240, y od −180 (dole) do 180</td><td>miska dole na y = −154, jablka startují nahoře</td></tr>
+      <tr><td><strong>Klon</strong></td><td>Kopie postavy, která má vlastní polohu a běží jí vlastní skript</td><td>každé padající jablko</td></tr>
+      <tr><td><strong>Proměnná</strong></td><td>Pojmenované „šuplíkové“ místo v paměti, kam si hra ukládá číslo</td><td><code>Skore</code></td></tr>
+      <tr><td><strong>Náhoda</strong></td><td>Blok, který pokaždé vrátí jiné číslo z rozsahu</td><td>kde a kdy jablko spadne</td></tr>
+      <tr><td><strong>Cyklus s podmínkou</strong></td><td>Opakuje, dokud neplatí podmínka</td><td>jablko padá, dokud se nedotkne misky</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================== TESTOVÁNÍ ===================== -->
+<section id="test" class="section">
+  <h2>Otestuj svou hru</h2>
+  <p>Hru nejen hraj, ale <strong>otestuj</strong> jako tester. Projdi seznam a u každého bodu si ověř, že to platí:</p>
+  <ul class="check">
+    <li>Po kliknutí na vlajku je skóre 0.</li>
+    <li>Miska se hýbe jen doleva a doprava, nikdy nahoru.</li>
+    <li>Jablka padají na různých místech, ne pořád stejně.</li>
+    <li>Chycené jablko přidá přesně 1 bod a zmizí.</li>
+    <li>Nechycené jablko zmizí dole a bod nepřidá.</li>
+    <li>Po pár minutách hraní se jablka nikde nehromadí.</li>
+    <li>Co se stane, když dáš myš úplně mimo scénu?</li>
+  </ul>
+  <div class="tip">
+    <strong>💡 Tip:</strong> Dej hru zahrát spolužákovi a jen se dívej, nic neraď. Kde se zarazí nebo co mu přijde divné? To je tvoje další úprava.
+  </div>
+</section>
+
+<!-- ===================== ČASTÉ CHYBY ===================== -->
+<section id="tipy" class="section">
+  <h2>Časté chyby</h2>
+  <ul>
+    <li><strong>Miska skáče nahoru za myší:</strong> v cyklu chybí <code>nastav y na -154</code>.</li>
+    <li><strong>Jablka vůbec nevidím:</strong> klon nemá <code>ukaž se</code>. Zdědil skrytí po originálu.</li>
+    <li><strong>Body naskakují samy / po desítkách:</strong> <code>změň Skore o 1</code> je uvnitř cyklu místo pod ním.</li>
+    <li><strong>Jablka se nikdy nechytí:</strong> v bloku <em>dotýkáš se</em> není vybraná postava <code>Bowl</code> (zkontroluj rozbalovací nabídku).</li>
+    <li><strong>Jablka zůstávají ležet dole:</strong> chybí <code>zruš tento klon</code>.</li>
+    <li><strong>Padá jen jedno jablko pořád dokola:</strong> druhý skript začíná <em>po kliknutí na vlajku</em> místo <em>když startuje můj klon</em>.</li>
+    <li><strong>Občas spadnou dvě jablka najednou:</strong> to není chyba. Náhodné čekání může být i 0 sekund. Když to vadí, změň rozsah na <code>1 do 4</code>.</li>
+  </ul>
+</section>
+
+<!-- ===================== VÝZVY ===================== -->
+<section id="vyzvy" class="section">
+  <h2>Výzvy pro pokročilé</h2>
+  <p>Základ máš hotový? Vyber si aspoň jednu výzvu. Řešení nehledej na internetu, zkus to nejdřív sám/sama.</p>
+
+  <details>
+    <summary>Výzva 1: Zvuk při chycení ⭐</summary>
+    <p>V záložce <strong>Zvuky</strong> přidej postavě Apple zvuk (třeba <em>Pop</em> nebo <em>Chomp</em>). Pak zařiď, aby zazněl ve chvíli, kdy jablko chytíš.</p>
+    <p><strong>Otázka:</strong> v kategorii Zvuk jsou dva podobné bloky na přehrání zvuku. Čím se liší? Vyzkoušej oba a porovnej, jak se hra chová.</p>
+  </details>
+
+  <details>
+    <summary>Výzva 2: Životy a konec hry ⭐⭐</summary>
+    <p>Vytvoř proměnnou <code>Zivoty</code>. Na začátku ji nastav na 3. Když jablko spadne na zem a miska ho nechytila, uber jeden život.</p>
+    <p>Někde musíš hlídat, kdy životy klesnou na 0. Pak hru zastav nebo ukaž nápis „Konec hry“.</p>
+    <p><strong>Nápověda:</strong> kterou postavu je nejlepší pověřit hlídáním? Originální jablko, misku, nebo pozadí?</p>
+  </details>
+
+  <details>
+    <summary>Výzva 3: Hra se zrychluje ⭐⭐</summary>
+    <p>Místo pevného čísla, o které jablko padá, použij proměnnou <code>Rychlost</code>. Za každých 5 bodů ji zvyš.</p>
+    <p><strong>Pozor:</strong> padání dolů znamená zápornou změnu y. Jak z kladné rychlosti udělat zápornou? (Zelená kategorie Operátory.)</p>
+  </details>
+
+  <details>
+    <summary>Výzva 4: Shnilé jablko ⭐⭐⭐</summary>
+    <p>Přidej druhou padající postavu (třeba kámen nebo shnilé jablko), která po chycení <strong>ubírá</strong> body. Zkopíruj skripty z jablka a uprav je.</p>
+    <p><strong>Přemýšlej:</strong> co se má stát, když skóre klesne pod nulu?</p>
+  </details>
+
+  <details>
+    <summary>Výzva 5: Ovládání šipkami ⭐⭐</summary>
+    <p>Předělej misku tak, aby se ovládala šipkami vlevo/vpravo místo myši. Bloky na zjištění stisknuté klávesy hledej v kategorii Vnímání.</p>
+    <p><strong>Otázka:</strong> je hra se šipkami těžší, nebo lehčí? Proč?</p>
+  </details>
+</section>
+
+<footer style="border-top:1px solid var(--border);padding-top:18px;margin-top:8px;font-size:13px;color:var(--tx-3)">
+  Autor: <strong style="color:var(--tx-2)">David</strong> · Montessori ZŠ Archa ·
+  <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener" style="color:var(--tx-2);text-decoration:none">CC BY-SA 4.0</a>
+</footer>
+
+</div>
+<script>
+function toggleDark(){var d=document.documentElement.getAttribute('data-dark')==='true';document.documentElement.setAttribute('data-dark',String(!d));localStorage.setItem('dark',String(!d));document.getElementById('dark-btn').textContent=!d?'☀ Světlý':'☾ Tmavý';}
+if(localStorage.getItem('dark')==='true')document.getElementById('dark-btn').textContent='☀ Světlý';
+</script>
+</body>
+</html>

@@ -10,7 +10,12 @@ const NAV_MENU = [
       { href: "web/responzivni-web.html",   label: "Responzivní web" },
     ]
   },
-  // { label: "Programov\u00e1n\u00ed", items: [] }, // pr\u00e1zdn\u00e1 slo\u017eka
+  {
+    label: "Programov\u00e1n\u00ed",
+    items: [
+      { href: "Scratch/chytacka.html", label: "Scratch \u2013 Chyta\u010dka" },
+    ]
+  },
   {
     label: "S\u00edt\u011b",
     items: [

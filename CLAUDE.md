@@ -2,125 +2,117 @@
 
 ## Co je tento projekt
 Statický web na GitHub Pages s výukovými materiály z informatiky pro žáky 7.–9. třídy Montessori ZŠ Archa.
-URL: https://davejavor.github.io/Vyuka_IT/
+URL: https://jadelab.cz/Vyuka_IT/ (také https://davejavor.github.io/Vyuka_IT/)
 
 ## Struktura repozitáře
 
 ```
-├── index.html              # Rozcestník — karty seskupené podle kategorií
+├── index.html              # Rozcestník — jen kostra, obsah renderuje app.jsx
+├── app.jsx                 # React rozcestník: kategorie (CAT), materiály (MATS), slovníček (GLOSSARY)
+├── style.css               # Sdílený stylesheet VŠECH stránek (proměnné, světlý/tmavý režim, tisk)
 ├── navod-sablona.html      # Šablona pro nové materiály (REFERENČNÍ VZOR)
-├── navody-print.css        # Sdílený stylesheet (CSS proměnné, třídy, tisk)
-├── components.js           # Web Components — navigace, patička, hlavička
+├── components.js           # Starý Web Component <site-nav> — žádná stránka ho nenačítá (legacy)
+├── navody-print.css        # Starý stylesheet — žádná stránka ho nepoužívá (legacy)
+├── tweaks-panel.jsx        # Pomocný panel (nepoužívá se v obsahu)
 ├── CLAUDE.md               # Tento soubor
-├── .claude/                # Příkazy a rozšířený kontext
-│   └── commands/           # Slash příkazy (/new-tutorial, /add-to-nav, /check-links)
+├── .claude/commands/       # Slash příkazy (POZOR: zatím popisují starý systém)
 │
 ├── web/                    # HTML, CSS, GitHub tutoriály
 ├── network/                # IP, DNS, protokoly, internet
 ├── hardware/               # Logická hradla, micro:bit, Raspberry Pi, 3D tisk
 ├── bezpecnost/             # Digitální stopa, metadata, hesla, phishing
-├── programovani/           # Scratch, algoritmy (zatím prázdná)
-├── data/                   # Binární/hex kódování, tabulky (zatím prázdná)
-├── ai/                     # Teachable Machine, ML principy (zatím prázdná)
+├── Scratch/                # Scratch projekty (kategorie Programování), obrázky v Scratch/img/
 └── img/                    # Favicony a ikony
 ```
 
-## Navigační systém
+Obrázky k materiálu patří do podsložky `img/` vedle HTML souboru (např. `Scratch/img/chytacka-*.png`), pojmenované `<materiál>-<popis>.png`.
 
-Navigace je implementována jako Web Component `<site-nav>` v `components.js`.
-Menu struktura je definována v poli `NAV_MENU` — každá kategorie = dropdown, položky = soubory ve složce.
-Prázdné složky jsou v `NAV_MENU` ZAKOMENTOVANÉ (ne smazané).
+## Navigace a rozcestník
+
+Rozcestník (`index.html`) je React aplikace načítaná přes Babel z CDN. Veškerý obsah je v `app.jsx`:
+
+- `CAT` — kategorie: klíč, `label`, `color`, `light`, `glow` (barvy v oklch). Sekce na rozcestníku se generují automaticky z `CAT`; kategorie bez materiálů se nezobrazí.
+- `MATS` — karty materiálů: `{ id, cat, badge, type, title, desc, href }`. `type` je jedno z: `Přehled`, `Návod`, `Tahák`, `Projekt`.
+- `GLOSSARY` — slovníček pojmů `{ term, tag, cat, def }`.
+
+Jednotlivé stránky nemají společné menu — mají vlastní hlavičku s breadcrumbem (`IT Návody / Kategorie / Název`) zpět na rozcestník.
 
 ### Přidání nové stránky:
-1. Vytvoř HTML soubor ve správné složce
-2. Přidej záznam do `NAV_MENU` v `components.js`
-3. Přidej kartu do `index.html` (do správné sekce)
+1. Zkopíruj `navod-sablona.html` do správné složky a vyplň místa označená `UPRAVIT`
+2. Uprav cesty na `../style.css`, `../img/favicon.ico`, `../index.html`
+3. Přidej záznam do `MATS` v `app.jsx` (případně novou kategorii do `CAT`)
+4. Volitelně přidej nové pojmy do `GLOSSARY`
 
-### Cesty v souborech:
-- Soubory v kořeni: `navody-print.css`, `components.js`, `img/favicon.ico`
-- Soubory ve složkách: `../navody-print.css`, `../components.js`, `../img/favicon.ico`
+## Barvy kategorií (z `CAT` v app.jsx)
 
-## HTML konvence pro tutoriály
+| Klíč | Label | Barva |
+|---|---|---|
+| `web` | Web | `oklch(48% 0.22 228)` |
+| `network` | Sítě | `oklch(46% 0.19 162)` |
+| `hardware` | Hardware | `oklch(46% 0.19 295)` |
+| `security` | Bezpečnost | `oklch(50% 0.21 38)` |
+| `prog` | Programování | `oklch(55% 0.16 85)` |
 
-### Povinná struktura každého tutoriálu:
+Stejnou barvu použij v breadcrumbu a badge stránky. Badge: `color:<barva>; background:<light>; border:1px solid <barva> / 30%`.
+
+## HTML konvence pro materiály
+
+Vzorem je vždy `navod-sablona.html`. Kostra stránky:
+
 ```html
-<!DOCTYPE html>
-<html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Název | IT Návody</title>
-    <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
-    <link rel="stylesheet" href="../navody-print.css">
-    <script src="../components.js"></script>
+  <title>Název | IT Návody</title>
+  <link rel="icon" href="../img/favicon.ico">
+  <!-- Google Fonts: Plus Jakarta Sans + IBM Plex Mono -->
+  <link rel="stylesheet" href="../style.css">
+  <script>/* obnovení tmavého režimu z localStorage */</script>
 </head>
 <body>
-    <site-nav></site-nav>
-    <header class="doc-header">
-        <span class="badge">KATEGORIE</span>
-        <h1>Název materiálu</h1>
-        <p class="subtitle">Stručný popis</p>
-    </header>
-    <!-- obsah -->
-    <footer>
-        <p>
-            Autor: <strong>David</strong> | Montessori ZŠ Archa<br>
-            Licence: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC BY-SA 4.0</a><br>
-            <span class="text-small">Můžeš volně sdílet a upravovat s uvedením autora.</span>
-        </p>
-    </footer>
+  <header class="site-header">  <!-- breadcrumb + tlačítka Tisknout / Tmavý -->
+  <div class="doc-wrap">
+    <header class="doc-header"> <!-- .badge, h1, .subtitle -->
+    <!-- obsah: section.section, hr.section-divider … -->
+    <footer>Autor: David · Montessori ZŠ Archa · CC BY-SA 4.0</footer>
+  </div>
+  <script>/* toggleDark() */</script>
 </body>
-</html>
 ```
 
-### Dostupné CSS třídy (z navody-print.css):
-- `.section` — ohraničená sekce
-- `.warning` — žluté upozornění (⚠️)
-- `.tip` / `.info` — zelený tip (💡)
-- `ol.steps` — číslované kroky s kroužky (CSS counter)
-- `.two-col` — dvousloupcový layout
+### Dostupné CSS třídy (ze style.css):
+- `.section` — ohraničená sekce, `hr.section-divider` — oddělovač
+- `.tip` / `.info` — zelený box (💡), `.warning` — žlutý box (⚠️)
+- `ol.steps` — číslované kroky s kroužky
+- `.step-row` + `.step-num` — samostatný řádek kroku
+- `.two-col` — dvousloupcový layout (v tisku jeden sloupec)
+- `.info-grid` + `.info-card` — mřížka karet
 - `table.truth-table` — kompaktní pravdivostní tabulka
+- `<details>/<summary>` — rozbalovací sekce (při tisku se rozbalí)
 - `.no-print` — skryje se při tisku
-- `.text-center`, `.text-right`, `.text-muted`
-- `<details>/<summary>` — rozbalovací sekce (auto-expand při tisku)
-- `<pre><code>` — tmavý code block se syntax highlightingem
+- `<pre><code>` — code block
 
-### Dostupná témata (class na <body>):
-`theme-html` | `theme-css` | `theme-github` | (bez třídy = výchozí)
-
-## Barvy karet v index.html
-
-Karty používají CSS třídy (ne inline `--card-color`):
-- `card--html`     → `#1a56a0` (web / HTML)
-- `card--css`      → `#1a7a3c` (web / CSS)
-- `card--github`   → `#8b3a00` (web / GitHub)
-- `card--network`  → `#1a6b5a` (sítě)
-- `card--hardware` → `#2c3e50` (hardware)
-- `card--security` → `#8b2a5c` (bezpečnost)
-
-Pro nové kategorie (programovani, data, ai) přidej novou třídu do `<style>` v `index.html`.
+Styly specifické pro jednu stránku (např. vykreslené Scratch bloky, `figure`) patří do `<style>` v hlavičce té stránky, ne do `style.css`.
 
 ## Styl psaní
 
 - **Jazyk**: čeština
-- **Osoba**: první osoba množného čísla ("ukážeme si", "projdeme", "naučíme se")
+- **Osoba**: první osoba množného čísla ("ukážeme si", "projdeme"); pokyny žákovi v tykání ("přidej", "vyzkoušej")
 - **Tón**: stručný, konkrétní, přátelský — bez formálností
 - **Příklady**: vždy konkrétní, ne abstraktní
-- **Struktura**: krátké odstavce, hodně kódu, vizuální oddělení sekcí
+- **Struktura**: krátké odstavce, hodně ukázek, vizuální oddělení sekcí
+- **Výzvy pro pokročilé**: v `<details>`, s obtížností ⭐–⭐⭐⭐, bez hotových řešení a bez přesných názvů bloků — jen cíl a návodná otázka
 
 ## Tisk
 
-- Tlačítko tisku je v navigaci (skryje se při tisku)
+- Tlačítko tisku je v hlavičce stránky (skryje se při tisku)
 - `<details>` se při tisku automaticky rozbalí
-- Sekce se nerozdělují mezi stránky (`page-break-inside: avoid`)
 - Layout optimalizovaný pro A5
 - Prohlížeč: Chrome — zapnout "Barvy a obrázky na pozadí"
 
 ## Důležitá pravidla
 
 - VŽDY použij `navod-sablona.html` jako referenční vzor pro nové materiály
-- NIKDY neupravuj `navody-print.css` bez explicitního pokynu
-- Po vytvoření nového souboru VŽDY přidej do `NAV_MENU` v `components.js`
-- Po vytvoření nového souboru VŽDY přidej kartu do `index.html`
+- NIKDY neupravuj `style.css` bez explicitního pokynu
+- Po vytvoření nového materiálu VŽDY přidej kartu do `MATS` v `app.jsx`
 - Relativní cesty: soubory ve složkách používají `../` prefix
 - Licence: CC BY-SA 4.0 — patička v každém souboru
+- `components.js` a `navody-print.css` jsou legacy — nové stránky je nepoužívají

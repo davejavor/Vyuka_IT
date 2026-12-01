@@ -6,6 +6,7 @@ const CAT = {
   network:  { label: 'Sítě',       color: 'oklch(46% 0.19 162)', light: 'oklch(94% 0.06 162)', glow: '#d4f0e899' },
   hardware: { label: 'Hardware',   color: 'oklch(46% 0.19 295)', light: 'oklch(94% 0.06 295)', glow: '#e8d8ff99' },
   security: { label: 'Bezpečnost', color: 'oklch(50% 0.21 38)',  light: 'oklch(94% 0.06 38)',  glow: '#ffe8d099' },
+  prog:     { label: 'Programování', color: 'oklch(55% 0.16 85)', light: 'oklch(95% 0.06 85)', glow: '#fff3c899' },
 };
 
 /* ── MATERIÁLY ──────────────────────────── */
@@ -19,6 +20,7 @@ const MATS = [
   { id:'hradla',   cat:'hardware', badge:'HW',    type:'Tahák',   title:'Logická hradla — Tahák',           desc:'Přehled základních logických operací, pravdivostní tabulky a schémata hradel',  href: 'hardware/logicka_hradla.html' },
   { id:'microbit', cat:'hardware', badge:'µBIT',  type:'Projekt', title:'Micro:bit — Rádiová síť',          desc:'Server-client architektura, rádiová komunikace a vizualizace dat přes micro:bit', href: 'hardware/microbit-net.html' },
   { id:'stopa',    cat:'security', badge:'SEC',   type:'Přehled', title:'Digitální stopa a metadata',       desc:'Co o tobě prozrazují fotky a dokumenty — EXIF, GPS, historie verzí',             href: 'bezpecnost/digitalni-stopa.html' },
+  { id:'chytacka', cat:'prog',     badge:'SCR',   type:'Projekt', title:'Scratch — Chytačka',               desc:'Hra s padajícími jablky: sledování myši, klony, náhoda a počítání skóre',       href: 'Scratch/chytacka.html' },
 ];
 
 /* ── SLOVNÍK ────────────────────────────── */
